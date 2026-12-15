@@ -56,24 +56,25 @@ Standard RAG pipelines struggle with tabletop RPG lore due to four domain-specif
 
 ### Local Setup
 1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/](https://github.com/)<your-username>/dndrag.git
-   cd dndrag```
+```bash
+git clone [https://github.com/](https://github.com/)<your-username>/dndrag.git
+cd dndrag
+```
 
-Configure environment variables:
+2. **Configure environment variables:**
 ```bash
 cp .env.template .env
 # Add your GEMINI_API_KEY to .env
 ```
 
-Start the containerized stack:
+3. **Start the containerized stack:**
 ```bash
 docker compose up --build
 ```
 Verify service health:
 Visit http://localhost:8080/health or http://localhost:8080/docs for the interactive Swagger UI.
 
-🗺️ Implementation Roadmap
+### 🗺️ Implementation Roadmap
 Phase 1: Architecture & Local Infrastructure
 
 [x] Initialize repository with uv and modular src/ package layout
@@ -84,7 +85,7 @@ Phase 1: Architecture & Local Infrastructure
 
 [x] Containerize API and ChromaDB via multi-stage Dockerfile and docker-compose.yml
   
-[ ] Configure GitHub Actions CI pipeline (ruff + pytest + Docker smoke test)
+[x] Configure GitHub Actions CI pipeline (ruff + pytest + Docker smoke test)
 
 Phase 2: Narrative & Character Ingestion Pipeline
 [ ] Design D&D metadata schema (doc_type, campaign, session_number, characters, visibility)
