@@ -43,7 +43,12 @@ jobs:
         run: docker compose up -d --build --wait
       
       - name: Verify API health endpoint
-        run: curl --retry 10 --retry-delay 2 --retry-connrefused -f http://localhost:8080/health
+        run: |
+          curl --retry 15 --retry-delay 2 --retry-all-errors -f http://localhost:8080/health || {
+            echo "=== Docker Compose Logs ==="
+            docker compose logs
+            exit 1
+          }
 
       - name: Tear down containers
         if: always()
