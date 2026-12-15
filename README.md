@@ -83,7 +83,7 @@ Phase 1: Architecture & Local Infrastructure
 [x] Build FastAPI /health endpoint verifying ChromaDB heartbeat
 
 [x] Containerize API and ChromaDB via multi-stage Dockerfile and docker-compose.yml
-
+  
 [ ] Configure GitHub Actions CI pipeline (ruff + pytest + Docker smoke test)
 
 Phase 2: Narrative & Character Ingestion Pipeline
@@ -117,10 +117,3 @@ Phase 5: Observability & Production Hardening
 [ ] Implement exponential backoff retries and rate-limit handling for Gemini API calls
 
 [ ] Enable ChromaDB authentication and incremental post-session indexing workflow
-
-
----
-
-### Two Tips to Make This Stand Out in Interviews
-1. **Keep the checkboxes updated in your commits:** Ticking `- [x]` as you finish each task creates a clear commit history showing incremental, disciplined engineering rather than one giant code dump.
-2. **Commit this `README.md` right after pushing your repo**, then jump straight back

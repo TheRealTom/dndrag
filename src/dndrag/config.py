@@ -1,11 +1,13 @@
-from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import Field
 import functools
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Singleton extending BaseSettings by the .env 
+    """Singleton extending BaseSettings by the .env
     variables with sanity check"""
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
@@ -16,6 +18,7 @@ class Settings(BaseSettings):
     chroma_host: str = "localhost"
     chroma_port: int = Field(default=8080, ge=1, le=65535)
     chroma_collection: str = "dnd_lore"
+
 
 @functools.lru_cache
 def get_settings() -> Settings:

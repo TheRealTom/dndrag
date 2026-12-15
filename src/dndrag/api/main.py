@@ -7,6 +7,7 @@ from dndrag.config import get_settings
 
 app = FastAPI(title="DnD Lore RAG API", version="0.1.0")
 
+
 @app.get("/health")
 def health_check():
     settings = get_settings()
@@ -17,8 +18,6 @@ def health_check():
         return {"status": "ok", "chroma_heartbeat": heartbeat}
     except Exception as exc:
         raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE, 
-            detail=f"ChromaDB unreachable for Dwarfs: {exc}"
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"ChromaDB unreachable for Dwarfs: {exc}",
         ) from exc
-
-
