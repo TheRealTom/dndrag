@@ -88,11 +88,11 @@ Phase 1: Architecture & Local Infrastructure
 [x] Configure GitHub Actions CI pipeline (ruff + pytest + Docker smoke test)
 
 Phase 2: Narrative & Character Ingestion Pipeline
-[ ] Design D&D metadata schema (doc_type, campaign, session_number, characters, visibility)
+[x] Design D&D metadata schema (doc_type, campaign, session_number, characters, visibility)
 
-[ ] Build dual-track parsers for Markdown/PDF session stories and character sheets
+[x] Build dual-track parsers for Markdown/PDF session stories and character sheets
 
-[ ] Implement contextual entity header enrichment before embedding
+[x] Implement contextual entity header enrichment before embedding
 
 [ ] Build idempotent batch upsert pipeline using Gemini RETRIEVAL_DOCUMENT embeddings
 
