@@ -15,25 +15,25 @@ Standard RAG pipelines struggle with tabletop RPG lore due to four domain-specif
 ---
 
 ## 🏗️ System Architecture
-[Campaign Docs: MD / PDF / JSON]
-│
-▼
-┌───────────────────────┐
-│  Ingestion Pipeline   │  (Dual-Track Chunking + Entity Enrichment)
-└───────────┬───────────┘
-│ Gemini Embeddings (RETRIEVAL_DOCUMENT)
-▼
-┌───────────────────────┐
-│   ChromaDB Service    │  (Containerized Vector DB + Metadata Filtering)
-└───────────┬───────────┘
-│ Cosine Similarity + Pre-Filters
-▼
-┌───────────────────────┐
-│   FastAPI Backend     │  (Query Embedding + Reranking + Guardrails)
-└───────────┬───────────┘
-│ Gemini API (System Instructions + XML Context)
-▼
-[Grounded Response + Inline Session Citations]
+[Campaign Docs: MD / PDF / JSON]\
+│\
+▼\
+┌───────────────────────┐\
+│  Ingestion Pipeline   │  (Dual-Track Chunking + Entity Enrichment)\
+└───────────┬───────────┘\
+│ Gemini Embeddings (RETRIEVAL_DOCUMENT)\
+▼\
+┌───────────────────────┐\
+│   ChromaDB Service    │  (Containerized Vector DB + Metadata Filtering)\
+└───────────┬───────────┘\
+│ Cosine Similarity + Pre-Filters\
+▼\
+┌───────────────────────┐\
+│   FastAPI Backend     │  (Query Embedding + Reranking + Guardrails)\
+└───────────┬───────────┘\
+│ Gemini API (System Instructions + XML Context)\
+▼\
+[Grounded Response + Inline Session Citations]\
 
 ---
 
