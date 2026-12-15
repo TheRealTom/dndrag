@@ -63,9 +63,9 @@ Standard RAG pipelines struggle with tabletop RPG lore due to four domain-specif
 Configure environment variables:
 ```bash
 cp .env.template .env
+# Add your GEMINI_API_KEY to .env
 ```
 
-# Add your GEMINI_API_KEY to .env
 Start the containerized stack:
 ```bash
 docker compose up --build
