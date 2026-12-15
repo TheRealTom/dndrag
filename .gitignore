@@ -4,3 +4,10 @@
 # Python
 .venv/
 __pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+
+# Data
+data/
+chroma_data/
