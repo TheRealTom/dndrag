@@ -75,6 +75,7 @@ Visit http://localhost:8080/health or http://localhost:8080/docs for the interac
 
 🗺️ Implementation Roadmap
 Phase 1: Architecture & Local Infrastructure
+
 [x] Initialize repository with uv and modular src/ package layout
 
 [x] Implement typed configuration validation (pydantic-settings)
