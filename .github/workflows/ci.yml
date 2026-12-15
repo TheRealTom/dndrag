@@ -40,7 +40,7 @@ jobs:
         run: echo "GEMINI_API_KEY=ci-dummy-key" > .env
       
       - name: Start docker compose stack
-        run: docker compose up -d --build
+        run: docker compose up -d --build --wait
       
       - name: Verify API health endpoint
         run: curl --retry 10 --retry-delay 2 --retry-connrefused -f http://localhost:8080/health
