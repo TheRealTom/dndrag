@@ -1,0 +1,23 @@
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import Field
+import functools
+
+
+class Settings(BaseSettings):
+    """Singleton extending BaseSettings by the .env 
+    variables with sanity check"""
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    gemini_api_key: str = Field(..., min_length=10)
+    chroma_host: str = "localhost"
+    chroma_port: int = Field(default=8080, ge=1, le=65535)
+    chroma_collection: str = "dnd_lore"
+
+@functools.lru_cache
+def get_settings() -> Settings:
+    """Returns settings and caches them"""
+    return Settings()

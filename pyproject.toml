@@ -1,0 +1,27 @@
+[project]
+name = "dndrag"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "chromadb-client>=1.5.9",
+    "fastapi>=0.168.1",
+    "google-genai>=3.9.0",
+    "pydantic-settings>=2.16.4",
+    "uvicorn>=0.57.0",
+]
+
+[project.scripts]
+dndrag = "dndrag:main"
+
+[build-system]
+requires = ["uv_build>=0.11.8,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]

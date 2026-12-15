@@ -1,0 +1,1 @@
+"""Minimal Health Check API"""
