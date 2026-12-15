@@ -80,9 +80,9 @@ Phase 1: Architecture & Local Infrastructure
 
 [x] Implement typed configuration validation (pydantic-settings)
 
-[ ] Build FastAPI /health endpoint verifying ChromaDB heartbeat
+[x] Build FastAPI /health endpoint verifying ChromaDB heartbeat
 
-[ ] Containerize API and ChromaDB via multi-stage Dockerfile and docker-compose.yml
+[x] Containerize API and ChromaDB via multi-stage Dockerfile and docker-compose.yml
 
 [ ] Configure GitHub Actions CI pipeline (ruff + pytest + Docker smoke test)
 
