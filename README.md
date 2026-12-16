@@ -97,6 +97,7 @@ Phase 2: Narrative & Character Ingestion Pipeline
 [ ] Build idempotent batch upsert pipeline using Gemini RETRIEVAL_DOCUMENT embeddings
 
 Phase 3: Entity-Aware Retrieval & Lore Prompting
+
 [ ] Implement metadata pre-filtering to enforce DM-secret spoiler boundaries
 
 [ ] Add similarity distance thresholding and two-stage retrieval/reranking
@@ -106,6 +107,7 @@ Phase 3: Entity-Aware Retrieval & Lore Prompting
 [ ] Expose POST /ask and POST /ingest FastAPI endpoints with Pydantic schemas
 
 Phase 4: Campaign Evaluation & Tuning
+
 [ ] Curate a 30–50 query Golden Dataset (fact lookups, multi-hop lore, temporal state, spoiler traps)
 
 [ ] Evaluate Context Recall/Precision separately from Faithfulness
@@ -113,6 +115,7 @@ Phase 4: Campaign Evaluation & Tuning
 [ ] Tune chunk sizes, overlap ratios, and cosine distance thresholds
 
 Phase 5: Observability & Production Hardening
+
 [ ] Add structured request tracing (query, retrieved chunk IDs, distances, latency)
 
 [ ] Implement exponential backoff retries and rate-limit handling for Gemini API calls
