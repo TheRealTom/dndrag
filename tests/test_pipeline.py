@@ -1,5 +1,5 @@
 from dndrag.ingestion.models import DocType, LoreMetadata, Visibility
-from dndrag.ingestion.pipeline import ingest_document
+from dndrag.ingestion.pipeline import ingest_file
 
 
 # Stubs
@@ -74,12 +74,12 @@ def test_ingest_document_is_idempotent() -> None:
     )
 
     # Adding two embeddings
-    first_count = ingest_document(content, metadata, collection, embedder)
+    first_count = ingest_file(content, metadata, collection, embedder)
     assert first_count == 2
     assert collection.count() == 2
 
     # Duplicity check
-    second_count = ingest_document(content, metadata, collection, embedder)
+    second_count = ingest_file(content, metadata, collection, embedder)
     assert second_count == 2
     assert collection.count() == 2
 
@@ -99,6 +99,6 @@ def test_ingest_document_on_no_content() -> None:
     )
 
     # Adding two embeddings
-    count = ingest_document(content, metadata, collection, embedder)
+    count = ingest_file(content, metadata, collection, embedder)
     assert count == 0
     assert collection.count() == 0

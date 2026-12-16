@@ -6,7 +6,7 @@ import chromadb
 from dndrag.config import get_settings
 from dndrag.ingestion.embedder import GeminiEmbedder
 from dndrag.ingestion.models import LoreMetadata
-from dndrag.ingestion.pipeline import ingest_document
+from dndrag.ingestion.pipeline import ingest_file
 
 DATA_DIR = Path("data")
 METADATA_PATH = DATA_DIR / "metadata.json"
@@ -35,7 +35,7 @@ def main() -> None:
             continue
 
         content = file_path.read_text(encoding="UTF-8")
-        count = ingest_document(content, metadata, collection, embedder)
+        count = ingest_file(content, metadata, collection, embedder)
         total_chunks += count
         print(f"[OK] {metadata.source} -> {count} chunks ({metadata.visibility.value})")
 

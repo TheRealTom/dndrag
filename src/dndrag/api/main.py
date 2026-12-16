@@ -15,7 +15,7 @@ from dndrag.api.schemas import (
     SourceCitation,
 )
 from dndrag.config import get_settings
-from dndrag.ingestion import pipeline
+from dndrag.ingestion.pipeline import ingest_file
 
 app = FastAPI(title="DnD Lore RAG API", version="0.1.0", description="")
 
@@ -64,7 +64,7 @@ def ingest_document(
     settings = get_settings()
     collection = client.get_or_create_collection(settings.chroma_collection)
 
-    count = pipeline.ingest_document(req.content, req.metadata, collection, embedder)
+    count = ingest_file(req.content, req.metadata, collection, embedder)
 
     return IngestResponse(
         source=req.metadata.source,

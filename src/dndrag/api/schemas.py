@@ -6,7 +6,7 @@ from dndrag.retrieval.retriever import UserRole
 
 class AskRequest(BaseModel):
     query: str = Field(..., min_length=1)
-    role: UserRole = UserRole.PUBLIC
+    role: UserRole = UserRole.PLAYER
     top_k: int = Field(default=4, ge=0, le=10)
     doc_type: DocType | None = None
 

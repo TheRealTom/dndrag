@@ -5,7 +5,7 @@ from dndrag.ingestion.embedder import GeminiEmbedder
 from dndrag.ingestion.models import LoreMetadata
 
 
-def ingest_document(
+def ingest_file(
     content: str,
     metadata: LoreMetadata,
     collection: chromadb.Collection,
