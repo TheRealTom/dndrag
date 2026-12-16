@@ -38,7 +38,7 @@ class LoreRetriever:
         self.collection = collection
         self.embedder = embedder
 
-    def retrieve(
+    def retrieve_lore(
         self,
         query: str,
         role: UserRole = UserRole.PLAYER,

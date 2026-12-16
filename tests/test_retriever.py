@@ -84,7 +84,9 @@ def test_retriever_enforces_player_spoiler_filter() -> None:
     embedder = FakeEmbedder()
     retriever = LoreRetriever(collection=collection, embedder=embedder)
 
-    results = retriever.retrieve("Kdo je léčitelka?", role=UserRole.PLAYER, top_k=3)
+    results = retriever.retrieve_lore(
+        "Kdo je léčitelka?", role=UserRole.PLAYER, top_k=3
+    )
 
     assert len(results) == 1
     assert results[0].chunk_id == "chunk-1"
@@ -98,7 +100,7 @@ def test_retriever_allows_dm_secrets_and_doc_type_filter() -> None:
     embedder = FakeEmbedder()
     retriever = LoreRetriever(collection=collection, embedder=embedder)
 
-    retriever.retrieve(
+    retriever.retrieve_lore(
         "Jak zničit Půlnočnici?",
         role=UserRole.DM,
         doc_type=DocType.CAMPAIGN_STORY,
@@ -117,7 +119,7 @@ def test_retriever_returns_empty_on_blank_query() -> None:
     embedder = FakeEmbedder()
     retriever = LoreRetriever(collection=collection, embedder=embedder)
 
-    results = retriever.retrieve("   ", role=UserRole.PLAYER)
+    results = retriever.retrieve_lore("   ", role=UserRole.PLAYER)
 
     assert results == []
     assert embedder.queries == []
@@ -147,7 +149,9 @@ def test_player_cannot_retrieve_or_generate_dm_secret() -> None:
     generator.client = MagicMock()
 
     # 1. Player asks directly about the DM plot twist
-    retrieved = retriever.retrieve("Kdo zavraždil bábu Hedviku?", role=UserRole.PLAYER)
+    retrieved = retriever.retrieve_lore(
+        "Kdo zavraždil bábu Hedviku?", role=UserRole.PLAYER
+    )
     answer = generator.generate_answer("Kdo zavraždil bábu Hedviku?", retrieved)
 
     # 2. DM secret is completely blocked before reaching Gemini
@@ -156,6 +160,8 @@ def test_player_cannot_retrieve_or_generate_dm_secret() -> None:
     generator.client.models.generate_content.assert_not_called()
 
     # 3. Same question as DM retrieves the secret chunk
-    dm_retrieved = retriever.retrieve("Kdo zavraždil bábu Hedviku?", role=UserRole.DM)
+    dm_retrieved = retriever.retrieve_lore(
+        "Kdo zavraždil bábu Hedviku?", role=UserRole.DM
+    )
     assert len(dm_retrieved) == 1
     assert "Hedviku" in dm_retrieved[0].text
