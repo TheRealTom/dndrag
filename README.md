@@ -94,15 +94,15 @@ Phase 2: Narrative & Character Ingestion Pipeline
 
 [x] Implement contextual entity header enrichment before embedding
 
-[ ] Build idempotent batch upsert pipeline using Gemini RETRIEVAL_DOCUMENT embeddings
+[x] Build idempotent batch upsert pipeline using Gemini RETRIEVAL_DOCUMENT embeddings
 
 Phase 3: Entity-Aware Retrieval & Lore Prompting
 
-[ ] Implement metadata pre-filtering to enforce DM-secret spoiler boundaries
+[x] Implement metadata pre-filtering to enforce DM-secret spoiler boundaries
 
-[ ] Add similarity distance thresholding and two-stage retrieval/reranking
+[x] Add similarity distance thresholding and two-stage retrieval/reranking
 
-[ ] Engineer Lore-Keeper system_instruction with strict XML <context> grounding and inline citations
+[x] Engineer Lore-Keeper system_instruction with strict rule grounding and inline citations
 
 [ ] Expose POST /ask and POST /ingest FastAPI endpoints with Pydantic schemas
 
