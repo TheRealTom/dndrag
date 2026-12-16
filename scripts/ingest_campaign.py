@@ -1,11 +1,12 @@
-import chromadb
 import json
 from pathlib import Path
 
+import chromadb
+
 from dndrag.config import get_settings
-from dndrag.ingestion.pipeline import ingest_document
-from dndrag.ingestion.models import LoreMetadata
 from dndrag.ingestion.embedder import GeminiEmbedder
+from dndrag.ingestion.models import LoreMetadata
+from dndrag.ingestion.pipeline import ingest_document
 
 DATA_DIR = Path("data")
 METADATA_PATH = DATA_DIR / "metadata.json"

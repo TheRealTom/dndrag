@@ -16,7 +16,6 @@ class GeminiEmbedder:
         embeddings: list[list[float]] = []
 
         for i in range(0, len(texts), self.batch_size):
-
             contents = [
                 {"parts": [{"text": t}]} for t in texts[i : i + self.batch_size]
             ]
