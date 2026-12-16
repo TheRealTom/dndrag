@@ -4,21 +4,28 @@ from google.genai import Client, types
 class GeminiEmbedder:
     """Wrapper for Google Embedder"""
 
-    def __init__(self, api_key: str, model: str):
+    def __init__(self, api_key: str, model: str, batch_size: int = 50):
         self.client = Client(api_key=api_key)
         self.model = model
+        self.batch_size = batch_size
 
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
-        embeddings: list[list[float]] = []
-        if len(texts) == 0:
-            return embeddings
+        if not texts:
+            return []
 
-        response = self.client.models.embed_content(
-            contents=texts,
-            model=self.model,
-            config=types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT"),
-        )
-        embeddings += [e.values for e in response.embeddings]
+        embeddings: list[list[float]] = []
+
+        for i in range(len(texts), self.batch_size):
+            batch = texts[i : i + self.batch_size]
+            response = self.client.models.embed_content(
+                contents=batch,
+                model=self.model,
+                config=types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT"),
+            )
+            if response.embeddings:
+                embeddings += [
+                    e.values for e in response.embeddings if e.values is not None
+                ]
 
         return embeddings
 
