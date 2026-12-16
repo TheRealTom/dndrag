@@ -57,7 +57,7 @@ Standard RAG pipelines struggle with tabletop RPG lore due to four domain-specif
 ### Local Setup
 1. **Clone the repository:**
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/dndrag.git
+git clone [https://github.com/](https://github.com/)TheRealTom/dndrag.git
 cd dndrag
 ```
 
@@ -104,7 +104,7 @@ Phase 3: Entity-Aware Retrieval & Lore Prompting
 
 [x] Engineer Lore-Keeper system_instruction with strict rule grounding and inline citations
 
-[ ] Expose POST /ask and POST /ingest FastAPI endpoints with Pydantic schemas
+[x] Expose POST /ask and POST /ingest FastAPI endpoints with Pydantic schemas
 
 Phase 4: Campaign Evaluation & Tuning
 
