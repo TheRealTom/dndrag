@@ -9,17 +9,16 @@ class GeminiEmbedder:
         self.model = model
 
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
-        embeddings: list[float] = []
+        embeddings: list[list[float]] = []
         if len(texts) == 0:
             return embeddings
 
-        for text in texts:
-            response = self.client.models.embed_content(
-                contents=text,
-                model=self.model,
-                config=types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT"),
-            )
-            embeddings += [e.values for e in response.embeddings]
+        response = self.client.models.embed_content(
+            contents=texts,
+            model=self.model,
+            config=types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT"),
+        )
+        embeddings += [e.values for e in response.embeddings]
 
         return embeddings
 
@@ -33,4 +32,7 @@ class GeminiEmbedder:
             config=types.EmbedContentConfig(task_type="RETRIEVAL_QUERY"),
         )
 
+        # Response can be empty
+        if not response.embeddings or response.embeddings[0].values is None:
+            return []
         return response.embeddings[0].values
