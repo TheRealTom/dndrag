@@ -19,7 +19,6 @@ def ingest_document(
         return 0
 
     embeddings = embedder.embed_documents([c.text for c in chunks])
-
     # ChromaDB delete previous from source, upsert new
     collection.delete(where={"source": metadata.source})
     collection.upsert(
