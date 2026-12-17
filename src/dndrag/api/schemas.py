@@ -15,7 +15,7 @@ class SourceCitation(BaseModel):
     source: str = Field(..., min_length=1)
     doc_type: DocType
     visibility: Visibility
-    distance: float = Field(default=0.0, ge=0.0, le=1.0)
+    distance: float = Field(default=0.0, ge=0.0)
 
 
 class AskResponse(BaseModel):

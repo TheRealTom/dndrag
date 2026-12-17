@@ -1,4 +1,5 @@
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI, HTTPException, Request, status
+from google.genai.errors import APIError
 
 from dndrag.api.dependency import (
     ClientDep,
@@ -42,7 +43,13 @@ def ask_lore(
         query=req.query, role=req.role, top_k=req.top_k, doc_type=req.doc_type
     )
 
-    answer = generator.generate_answer(query=req.query, chunks=chunks)
+    try:
+        answer = generator.generate_answer(query=req.query, chunks=chunks)
+    except APIError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"Model unreachable for Dwarfs: {exc}",
+        ) from exc
 
     citations = [
         SourceCitation(
@@ -52,6 +59,7 @@ def ask_lore(
             distance=chunk.distance,
         )
         for chunk in chunks
+        if chunk.metadata.source != ""
     ]
 
     return AskResponse(answer=answer, role=req.role, sources=citations)
@@ -71,3 +79,11 @@ def ingest_document(
         chunks_ingested=count,
         status="OK" if count > 0 else "Nothing ingested",
     )
+
+
+@app.middleware("http")
+async def ensure_utf8_charset(request: Request, call_next):
+    response = await call_next(request)
+    if response.headers.get("content-type") == "application/json":
+        response.headers["content-type"] = "application/json; charset=utf-8"
+    return response
