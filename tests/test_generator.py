@@ -20,7 +20,7 @@ def _sample_chunk() -> RetrievedChunk:
 
 
 def test_build_prompt_includes_context_and_question() -> None:
-    gen = LoreGenerator(api_key="test-key", model="gemini-2.5-flash")
+    gen = LoreGenerator(api_key="test-key", model="gemini-3.8-flash")
     chunk = _sample_chunk()
 
     prompt = gen.build_prompt("Kolik má léčitelka životů?", [chunk])
@@ -41,7 +41,7 @@ def test_generate_answer_skips_api_when_no_chunks() -> None:
 
 
 def test_generate_answer_calls_gemini_with_system_instruction() -> None:
-    gen = LoreGenerator(api_key="test-key", model="gemini-2.5-flash")
+    gen = LoreGenerator(api_key="test-key", model="gemini-3.8-flash")
     mock_response = MagicMock()
     mock_response.text = "Má 24 HP, baníku! [02_hratelne_postavy.md]"
     gen.client = MagicMock()
@@ -53,6 +53,6 @@ def test_generate_answer_calls_gemini_with_system_instruction() -> None:
     gen.client.models.generate_content.assert_called_once()
 
     call_kwargs = gen.client.models.generate_content.call_args.kwargs
-    assert call_kwargs["model"] == "gemini-2.5-flash"
+    assert call_kwargs["model"] == "gemini-3.8-flash"
     assert call_kwargs["config"].system_instruction == SYSTEM_PROMPT
     assert call_kwargs["config"].temperature == 0.2
