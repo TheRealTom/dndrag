@@ -7,8 +7,6 @@ client = chromadb.HttpClient(host=s.chroma_host, port=s.chroma_port)
 col = client.get_collection(s.chroma_collection)
 embedder = GeminiEmbedder(api_key=s.gemini_api_key, model=s.embedding_model)
 
-print("Total chunks:", col.count())
-
 q_vec = embedder.embed_query("Jaké kouzla a schopnosti má Podomní Léčitelka?")
 results = col.query(
     query_embeddings=[q_vec],
