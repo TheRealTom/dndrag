@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+from google.genai import errors
 
 from dndrag.api.dependency import (
     get_chroma_httpclient,
@@ -9,6 +10,11 @@ from dndrag.api.dependency import (
 from dndrag.api.main import app
 from dndrag.ingestion.models import DocType, LoreMetadata, Visibility
 from dndrag.retrieval.retriever import RetrievedChunk, UserRole
+
+
+class FailingGenerator:
+    def generate_answer(self, query: str, chunks: list[RetrievedChunk]) -> str:
+        raise errors.APIError(503, {"error": {"message": "Service Unavailable"}})
 
 
 class StubRetriever:
@@ -191,5 +197,22 @@ def test_ingest_file_nothing_ingested(monkeypatch) -> None:
             "chunks_ingested": 0,
             "status": "Nothing ingested",
         }
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_ask_lore_returns_503_when_gemini_unavailable() -> None:
+    app.dependency_overrides[get_retriever] = lambda: StubRetriever()
+    app.dependency_overrides[get_generator] = lambda: FailingGenerator()
+    client = TestClient(app)
+
+    try:
+        response = client.post(
+            "/ask",
+            json={"query": "Jaké je tajemství báby Hedviky?", "role": "dm"},
+        )
+
+        assert response.status_code == 503
+        assert "unreachable" in response.json()["detail"].lower()
     finally:
         app.dependency_overrides.clear()
